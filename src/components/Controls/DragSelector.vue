@@ -6,7 +6,6 @@
 </template>
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref, computed } from 'vue'
-import { useSeek } from '@tresjs/core'
 import { Vector3, Box3 } from 'three'
 import { COLORS } from '@/constants'
 import { getMousePosition } from '@/utils'
@@ -34,8 +33,6 @@ const props = defineProps({
     required: true
   }
 })
-
-const { seekAllByName } = useSeek()
 
 const emit = defineEmits(['drag:start', 'drag:end', 'selected'])
 const startPoint = ref<MouseCoordinates>(makeDefaultPosition())
@@ -78,13 +75,13 @@ function getObjects() {
   let maxY = Math.max(startPoint.value.y, endPoint.value.y)
 
   const { scene, camera } = props.context
-  const children = seekAllByName(scene.value, 'ContainerItemMesh')
+  const children = scene.value.getObjectsByProperty('name', 'ContainerItemMesh')
 
   const objects = children.filter((object) => {
     if (object.isMesh) {
       const box = new Box3().setFromObject(object)
       const center = box.getCenter(new Vector3())
-      const vector2D = center.project(camera.value)
+      const vector2D = center.project(camera.activeCamera.value)
 
       vector2D.x = (vector2D.x * 0.5 + 0.5) * props.container.clientWidth
       vector2D.y = (vector2D.y * -0.5 + 0.5) * props.container.clientHeight

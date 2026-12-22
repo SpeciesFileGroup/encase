@@ -6,6 +6,7 @@
     <TresCanvas
       ref="sceneRef"
       v-bind="canvasOpts"
+      @ready="(context) => resetView(context)"
     >
       <TresPerspectiveCamera
         :fov="CAMERA_FOV"
@@ -85,9 +86,9 @@
 
 <script setup lang="ts">
 import type { Container, ContainerItem, Position, CanvasOptions } from '@/types'
-import { reactive, ref, computed, onMounted, CSSProperties } from 'vue'
+import { reactive, ref, computed, CSSProperties } from 'vue'
 import { BasicShadowMap, NoToneMapping, SRGBColorSpace } from 'three'
-import { TresCanvas } from '@tresjs/core'
+import { TresCanvas, type TresContext } from '@tresjs/core'
 import { useKeyboardKeys } from '@/composables'
 import {
   calculateCameraDistance,
@@ -127,7 +128,7 @@ const canvasOpts = reactive({
   shadows: true,
   alpha: false,
   shadowMapType: BasicShadowMap,
-  outputEncoding: SRGBColorSpace,
+  outputColorSpace: SRGBColorSpace,
   toneMapping: NoToneMapping
 })
 
@@ -261,8 +262,6 @@ function getContainerItem(position: Position): ContainerItem | undefined {
   )
 }
 
-onMounted(resetView)
-
 function getDefaultCameraDistance(): Position {
   const { sizeX, sizeY, sizeZ } = props.container
   const [x, y, z] = containerGroupPosition.value
@@ -284,20 +283,18 @@ function getDefaultCameraDistance(): Position {
   }
 }
 
-function resetView() {
-  if (sceneRef.value?.context) {
-    const { camera } = sceneRef.value.context
+function resetView(context: TresContext | undefined = sceneRef.value?.context) {
+  const activeCamera = context?.camera.activeCamera.value
 
-    if (camera.value) {
-      Object.assign(
-        camera.value.position,
-        props.cameraPosition || getDefaultCameraDistance()
-      )
-    }
+  if (activeCamera) {
+    Object.assign(
+      activeCamera.position,
+      props.cameraPosition || getDefaultCameraDistance()
+    )
   }
 }
 
 defineExpose({
-  resetView
+  resetView: () => resetView()
 })
 </script>

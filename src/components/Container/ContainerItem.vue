@@ -3,10 +3,10 @@
     <TresMesh
       name="ContainerItemMesh"
       :user-data="{ x, y, z }"
-      @pointer-enter="(event: MouseEvent) => handleEvents.onMouseOver({ x, y, z }, event)"
-      @pointer-leave="(event: MouseEvent) => handleEvents.onMouseOut({ x, y, z }, event)"
+      @pointerenter="(event: MouseEvent) => handleEvents.onMouseOver({ x, y, z }, event)"
+      @pointerleave="(event: MouseEvent) => handleEvents.onMouseOut({ x, y, z }, event)"
       @click="(event: MouseEvent) => handleEvents.onClick({ x, y, z }, event)"
-      @context-menu="(event: MouseEvent) => handleEvents.onClick({ x, y, z }, event)"
+      @contextmenu="(event: MouseEvent) => handleEvents.onClick({ x, y, z }, event)"
     >
       <TresBoxGeometry :args="[size, size, size]" />
       <TresMeshToonMaterial :color="itemColor" />

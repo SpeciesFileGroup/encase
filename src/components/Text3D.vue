@@ -23,7 +23,7 @@ import {
 } from 'vue'
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js'
 import { FontLoader } from 'three/addons/loaders/FontLoader.js'
-import { useTresContext, useRenderLoop } from '@tresjs/core'
+import { useTresContext, useLoop } from '@tresjs/core'
 
 type Glyph = {
   _cachedOutline: string[]
@@ -90,7 +90,7 @@ const {
 } = toRefs(props)
 
 const { extend, camera } = useTresContext()
-const { onLoop } = useRenderLoop()
+const { onBeforeRender } = useLoop()
 
 extend({ TextGeometry })
 
@@ -153,9 +153,11 @@ watchEffect(() => {
   }
 })
 
-onLoop(() => {
-  if (props.lookAtCamera) {
-    text3DRef.value?.lookAt(camera.value?.position)
+onBeforeRender(() => {
+  const activeCamera = camera.activeCamera.value
+
+  if (props.lookAtCamera && activeCamera) {
+    text3DRef.value?.lookAt(activeCamera.position)
   }
 })
 

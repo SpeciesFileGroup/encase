@@ -1,15 +1,15 @@
 <template>
   <TresOrbitControls
-    v-if="renderer"
+    v-if="camera.activeCamera.value && renderer.instance"
     ref="controlsRef"
     :enablePan="false"
-    :args="[camera, renderer?.domElement]"
+    :args="[camera.activeCamera.value, renderer.instance.domElement]"
   />
 </template>
 
 <script setup lang="ts">
 import { onUnmounted, watch, ref } from 'vue'
-import { useTresContext, useRenderLoop } from '@tresjs/core'
+import { useTresContext, useLoop } from '@tresjs/core'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 
 const { camera, renderer, extend, controls } = useTresContext()
@@ -26,9 +26,9 @@ watch(controlsRef, (value) => {
   }
 })
 
-const { onLoop } = useRenderLoop()
+const { onBeforeRender } = useLoop()
 
-onLoop(() => {
+onBeforeRender(() => {
   if (controlsRef.value) {
     controlsRef.value.update()
   }

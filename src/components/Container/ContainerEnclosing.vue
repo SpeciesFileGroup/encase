@@ -9,7 +9,7 @@
 import { computed } from 'vue'
 
 type Props = {
-  size: number[]
+  size: [x: number, y: number, z: number]
   padding: number
   itemSize: number
 }
@@ -26,9 +26,13 @@ const ATTRIBUTES = {
 
 const props = defineProps<Props>()
 
-const boxSize = computed<number[]>(() => {
-  return props.size.map(
-    (coordinate) => coordinate + (props.padding * coordinate) / props.itemSize
-  )
+const boxSize = computed<[number, number, number]>(() => {
+  const [x, y, z] = props.size
+
+  return [addPadding(x), addPadding(y), addPadding(z)]
 })
+
+function addPadding(coordinate: number): number {
+  return coordinate + (props.padding * coordinate) / props.itemSize
+}
 </script>

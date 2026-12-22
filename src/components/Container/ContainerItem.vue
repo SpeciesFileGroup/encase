@@ -70,7 +70,7 @@ const itemColor = computed<string>(() => {
   return props.containerItem ? filled : empty
 })
 
-const meshPosition = computed<number[]>(() => {
+const meshPosition = computed<[number, number, number]>(() => {
   const { x, y, z, size, space } = props
   const args = {
     itemSize: size,

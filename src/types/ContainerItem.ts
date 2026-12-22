@@ -7,7 +7,7 @@ type CustomColor = {
 }
 
 type ContainerItemStyle = {
-  color?: CustomColor
+  color?: Partial<CustomColor>
 }
 
 export type ContainerItem = {

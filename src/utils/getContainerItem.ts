@@ -1,16 +1,13 @@
 import type { ContainerItem, Container } from '@/types'
-import { getContainerPositionByCoordinates } from '@/utils'
+import { hasSameCoordinates } from './hasSameCoordinates'
 
 export function getContainerItem(
   coordinates: number[],
   container: Container
 ): ContainerItem | undefined {
-  const pos = getContainerPositionByCoordinates(
-    [container.sizeX, container.sizeY, container.sizeZ],
-    coordinates
-  )
+  const [x, y, z] = coordinates
 
-  return container.containerItems.find(
-    (item: ContainerItem) => item.position === pos
+  return container.containerItems.find((item: ContainerItem) =>
+    hasSameCoordinates(item.position, { x, y, z })
   )
 }

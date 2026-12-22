@@ -50,6 +50,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import type { ContainerItem as ContainerItemData } from '@/types'
 import ContainerVisualization from '../components/ContainerVisualization.vue'
 import ContainerItemModal from './ContainerItemModal.vue'
 import ContainerItems from './settings/ContainerItems.vue'
@@ -62,18 +63,18 @@ import GithubRepo from './GithubRepo.vue'
 
 const opts = ref(makeDefaultConfig())
 const containerRef = ref()
-const containerItemModalRef = ref<InstanceType<typeof ContainerItem>>(null)
+const containerItemModalRef = ref<InstanceType<typeof ContainerItemModal>>()
 const currentEvent = ref({})
 const selectedItems = ref([])
 
-async function openModal(event) {
+async function openModal(event: ContainerItemData) {
   const label = event?.label
   const { position } = event
   currentEvent.value = event
 
   await new Promise((resolve) => setTimeout(resolve, 50))
 
-  const payload = await containerItemModalRef.value.show({
+  const payload = await containerItemModalRef.value?.show({
     label
   })
 

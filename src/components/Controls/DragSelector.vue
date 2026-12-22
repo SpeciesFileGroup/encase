@@ -6,7 +6,9 @@
 </template>
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref, computed } from 'vue'
+import type { CSSProperties } from 'vue'
 import { Vector3, Box3 } from 'three'
+import type { Mesh } from 'three'
 import { COLORS } from '@/constants'
 import { getMousePosition } from '@/utils'
 
@@ -15,7 +17,7 @@ type MouseCoordinates = {
   y: number
 }
 
-const DRAG_BOX_STYLE = {
+const DRAG_BOX_STYLE: CSSProperties = {
   position: 'absolute',
   zIndex: 100,
   backgroundColor: COLORS.ContainerItemSelected,
@@ -77,7 +79,7 @@ function getObjects() {
   const { scene, camera } = props.context
   const children = scene.value.getObjectsByProperty('name', 'ContainerItemMesh')
 
-  const objects = children.filter((object) => {
+  const objects = children.filter((object: Mesh) => {
     if (object.isMesh) {
       const box = new Box3().setFromObject(object)
       const center = box.getCenter(new Vector3())
@@ -97,7 +99,7 @@ function getObjects() {
 
   emit(
     'selected',
-    objects.map((item) => item.userData)
+    objects.map((item: Mesh) => item.userData)
   )
 }
 

@@ -52,11 +52,11 @@
       </TresGroup>
       <VContainerEnclosing
         v-if="enclose"
-        :size="
-          [container.sizeX, container.sizeY, container.sizeZ].map(
-            (item) => item * props.itemSize
-          )
-        "
+        :size="[
+          container.sizeX * itemSize,
+          container.sizeY * itemSize,
+          container.sizeZ * itemSize
+        ]"
         :item-size="itemSize"
         :padding="padding"
       />
@@ -144,7 +144,7 @@ const containerSize = computed(() => [
   props.container.sizeZ
 ])
 
-const containerGroupPosition = computed(() => {
+const containerGroupPosition = computed<[number, number, number]>(() => {
   const args = {
     itemSize: props.itemSize,
     padding: props.padding

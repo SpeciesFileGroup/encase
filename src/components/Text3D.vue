@@ -23,6 +23,7 @@ import {
 } from 'vue'
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js'
 import { FontLoader } from 'three/addons/loaders/FontLoader.js'
+import type { Font } from 'three/addons/loaders/FontLoader.js'
 import { useTresContext, useLoop } from '@tresjs/core'
 
 type Glyph = {
@@ -114,14 +115,14 @@ defineExpose({
   value: text3DRef
 })
 
-const localFont = await new Promise((resolve, reject) => {
+const localFont = await new Promise<Font>((resolve, reject) => {
   try {
     if (typeof font.value === 'string') {
       loader.load(font.value, (font) => {
         resolve(font)
       })
     } else {
-      resolve(font.value)
+      resolve(font.value as unknown as Font)
     }
   } catch (error) {
     reject(console.error('error', error))
@@ -144,7 +145,7 @@ watchEffect(() => {
   if (text3DRef.value && needUpdates.value) {
     text3DRef.value.geometry.dispose()
     text3DRef.value.geometry = new TextGeometry(
-      localText.value,
+      localText.value ?? '',
       textOptions.value
     )
     if (center.value) {
